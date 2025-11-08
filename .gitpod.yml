@@ -1,20 +1,17 @@
 tasks:
   - name: XFCE Desktop
+    init: |
+      echo "🔧 Workspace initialized. Desktop will start automatically."
     command: |
-      sudo apt-get update
-      sudo apt-get install -y xfce4 xfce4-terminal novnc websockify x11vnc xvfb
-      export DISPLAY=:99
-      Xvfb :99 -screen 0 1280x800x16 &
-      startxfce4 &
-      x11vnc -display :99 -nopw -forever -shared -rfbport 5901 &
-      websockify --web=/usr/share/novnc/ 6080 localhost:5901 &
-      echo "✅ XFCE masaüstü başlatıldı. Tarayıcıdan port 6080'e bağlanabilirsin."
-      sleep infinity
+      .devcontainer/start-desktop.sh
 
 ports:
+  - port: 5901
+    onOpen: ignore
+    visibility: private
   - port: 6080
-    onOpen: open-preview
-    name: XFCE Desktop (noVNC)
+    onOpen: open-browser
+    visibility: public
 
 vscode:
   extensions:

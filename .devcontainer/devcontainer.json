@@ -3,18 +3,25 @@
 //
 // See https://aka.ms/devcontainer.json for more information.
 {
-	"name": "Ona",
-	// Use "image": "mcr.microsoft.com/devcontainers/base:ubuntu-24.04",
-	// instead of the build to use a pre-built image.
+	"name": "XFCE Desktop",
 	"build": {
-        "context": ".",
-        "dockerfile": "Dockerfile"
-    }
-	// Features add additional features to your environment. See https://containers.dev/features
-	// Beware: features are not supported on all platforms and may have unintended side-effects.
-	// "features": {
-    //   "ghcr.io/devcontainers/features/docker-in-docker": {
-    //     "moby": false
-    //   }
-    // }
+		"context": ".",
+		"dockerfile": "Dockerfile"
+	},
+	
+	// Configure ports for VNC and noVNC
+	"forwardPorts": [5901, 6080],
+	"portsAttributes": {
+		"5901": {
+			"label": "VNC Server",
+			"onAutoForward": "silent"
+		},
+		"6080": {
+			"label": "noVNC Web Client",
+			"onAutoForward": "openBrowser"
+		}
+	},
+	
+	// Post-create command to ensure script is executable
+	"postCreateCommand": "chmod +x .devcontainer/start-desktop.sh"
 }
